@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c7a5a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Pasarela · archivos PC ⇄ celular</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -85,6 +89,7 @@ function fmt(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':n<10737
 function rnd(){var s='';for(var i=0;i<6;i++)s+=ABC[Math.floor(Math.random()*ABC.length)];return s}
 function clean(t){return t.toUpperCase().replace(/[^A-Z0-9]/g,'')}
 
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 if(typeof Peer!=='function'){
   state(false,'Sin conexión');
   err('No se pudo cargar PeerJS. Revisa tu internet o desactiva el bloqueador de contenido para esta página.');
